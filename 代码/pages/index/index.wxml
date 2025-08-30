@@ -1,0 +1,145 @@
+<view class="container">
+  <!-- 顶部用户信息栏 -->
+  <view class="user-header">
+    <view class="city-selector" bindtap="switchCity">
+      <text class="city-name">{{currentCity}}</text>
+      <text class="city-arrow">▼</text>
+    </view>
+    <view class="user-info" wx:if="{{userInfo}}" bindtap="navigateToProfile">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <text class="nickname">{{userInfo.nickName}}</text>
+    </view>
+    <view class="login-btn" wx:else bindtap="handleLogin">
+      <text>登录</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="3000">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image class="banner-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 快捷功能 -->
+  <view class="quick-actions">
+    <view class="action-item" wx:for="{{quickActions}}" wx:key="name" 
+          bindtap="navigateToQuickAction" data-path="{{item.path}}">
+      <text class="action-icon">{{item.icon}}</text>
+      <text class="action-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 实时路况上报 -->
+  <view class="traffic-report">
+    <view class="section-title">
+      <text>实时路况</text>
+      <text class="subtitle">帮助他人，获得积分</text>
+    </view>
+    <view class="traffic-status">
+      <view class="status-item {{trafficData.congestion > 50 ? 'congested' : ''}}" 
+            bindtap="reportTraffic" data-status="congestion">
+        <text class="status-icon">😰</text>
+        <text class="status-text">拥堵</text>
+        <text class="status-count">{{trafficData.congestion}}</text>
+      </view>
+      <view class="status-item {{trafficData.normal > 50 ? 'normal' : ''}}" 
+            bindtap="reportTraffic" data-status="normal">
+        <text class="status-icon">😐</text>
+        <text class="status-text">正常</text>
+        <text class="status-count">{{trafficData.normal}}</text>
+      </view>
+      <view class="status-item {{trafficData.smooth > 50 ? 'smooth' : ''}}" 
+            bindtap="reportTraffic" data-status="smooth">
+        <text class="status-icon">😊</text>
+        <text class="status-text">畅通</text>
+        <text class="status-count">{{trafficData.smooth}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 节庆日历 -->
+  <view class="festival-calendar" wx:if="{{currentFestival}}">
+    <view class="section-title">
+      <text>🎉 {{currentFestival.name}}</text>
+    </view>
+    <view class="festival-info" bindtap="viewFestivalDetail" data-id="{{currentFestival.id}}">
+      <view class="festival-time">
+        <text class="time-label">时间：</text>
+        <text class="time-value">{{currentFestival.startDate}} - {{currentFestival.endDate}}</text>
+      </view>
+      <view class="festival-location">
+        <text class="location-label">地点：</text>
+        <text class="location-value">{{currentFestival.location}}</text>
+      </view>
+      <view class="festival-desc">{{currentFestival.description}}</view>
+    </view>
+  </view>
+
+  <!-- 方言语音导览 -->
+  <view class="dialect-guides" wx:if="{{dialectGuides.length > 0}}">
+    <view class="section-title">
+      <text>🗣️ 方言语音导览</text>
+      <text class="subtitle">体验本地文化</text>
+    </view>
+    <scroll-view class="guides-scroll" scroll-x="{{true}}">
+      <view class="guide-item" wx:for="{{dialectGuides}}" wx:key="id" 
+            bindtap="playDialect" data-id="{{item.id}}">
+        <image class="guide-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <view class="guide-info">
+          <text class="guide-name">{{item.name}}</text>
+          <text class="guide-dialect">{{item.dialectName}}</text>
+        </view>
+        <view class="play-btn">▶️</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 热门景点 -->
+  <view class="hot-spots">
+    <view class="section-title">
+      <text>🔥 热门景点</text>
+      <text class="subtitle">发现城市之美</text>
+    </view>
+    <view class="spots-grid">
+      <view class="spot-item" wx:for="{{hotSpots}}" wx:key="id" 
+            bindtap="viewSpotDetail" data-id="{{item.id}}">
+        <image class="spot-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <view class="spot-info">
+          <text class="spot-name">{{item.name}}</text>
+          <text class="spot-rating">⭐ {{item.rating}}</text>
+          <text class="spot-distance">{{item.distance}}km</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI拼团 -->
+  <view class="group-tours" wx:if="{{groupTours.length > 0}}">
+    <view class="section-title">
+      <text>🤝 AI智能拼团</text>
+      <text class="subtitle">错峰出行，省钱省心</text>
+    </view>
+    <view class="tours-list">
+      <view class="tour-item" wx:for="{{groupTours}}" wx:key="id" 
+            bindtap="joinGroupTour" data-id="{{item.id}}">
+        <view class="tour-route">
+          <text class="route-from">{{item.from}}</text>
+          <text class="route-arrow">→</text>
+          <text class="route-to">{{item.to}}</text>
+        </view>
+        <view class="tour-info">
+          <text class="tour-date">{{item.date}}</text>
+          <text class="tour-price">¥{{item.price}}</text>
+          <text class="tour-members">{{item.currentMembers}}/{{item.maxMembers}}人</text>
+        </view>
+        <view class="join-btn">加入</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="bottom-tip">
+    <text>轻旅通 - 让旅行更轻松</text>
+  </view>
+</view>

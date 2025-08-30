@@ -1,0 +1,383 @@
+/* 首页样式 */
+.container {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* 顶部用户信息栏 */
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: linear-gradient(135deg, #3899EC 0%, #5B9BD5 100%);
+  color: white;
+}
+
+.city-selector {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 25rpx;
+}
+
+.city-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-right: 10rpx;
+}
+
+.city-arrow {
+  font-size: 24rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 15rpx;
+}
+
+.nickname {
+  font-size: 28rpx;
+}
+
+.login-btn {
+  padding: 15rpx 30rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 25rpx;
+  font-size: 28rpx;
+}
+
+/* 轮播图 */
+.banner-swiper {
+  height: 300rpx;
+  margin: 20rpx 30rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 快捷功能 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx;
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.action-icon {
+  font-size: 60rpx;
+  margin-bottom: 15rpx;
+}
+
+.action-name {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 通用标题样式 */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 30rpx 20rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+/* 实时路况上报 */
+.traffic-report {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.traffic-status {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 30rpx 30rpx;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 15rpx;
+  transition: all 0.3s ease;
+  flex: 1;
+  margin: 0 10rpx;
+}
+
+.status-item:active {
+  transform: scale(0.95);
+}
+
+.status-item.congested {
+  background: rgba(255, 107, 107, 0.1);
+  border: 2rpx solid #ff6b6b;
+}
+
+.status-item.normal {
+  background: rgba(255, 193, 7, 0.1);
+  border: 2rpx solid #ffc107;
+}
+
+.status-item.smooth {
+  background: rgba(76, 175, 80, 0.1);
+  border: 2rpx solid #4caf50;
+}
+
+.status-icon {
+  font-size: 50rpx;
+  margin-bottom: 10rpx;
+}
+
+.status-text {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.status-count {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 节庆日历 */
+.festival-calendar {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.festival-info {
+  padding: 0 30rpx 30rpx;
+}
+
+.festival-time, .festival-location {
+  display: flex;
+  margin-bottom: 15rpx;
+}
+
+.time-label, .location-label {
+  color: #666;
+  font-size: 26rpx;
+  width: 80rpx;
+}
+
+.time-value, .location-value {
+  color: #333;
+  font-size: 26rpx;
+  flex: 1;
+}
+
+.festival-desc {
+  color: #666;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+/* 方言语音导览 */
+.dialect-guides {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.guides-scroll {
+  white-space: nowrap;
+  padding: 0 30rpx 30rpx;
+}
+
+.guide-item {
+  display: inline-block;
+  width: 200rpx;
+  margin-right: 20rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  padding: 20rpx;
+  position: relative;
+}
+
+.guide-image {
+  width: 100%;
+  height: 120rpx;
+  border-radius: 10rpx;
+  margin-bottom: 15rpx;
+}
+
+.guide-info {
+  text-align: center;
+}
+
+.guide-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.guide-dialect {
+  display: block;
+  font-size: 22rpx;
+  color: #666;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  right: 20rpx;
+  transform: translateY(-50%);
+  font-size: 40rpx;
+  color: #3899EC;
+}
+
+/* 热门景点 */
+.hot-spots {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.spots-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  padding: 0 30rpx 30rpx;
+}
+
+.spot-item {
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  overflow: hidden;
+}
+
+.spot-image {
+  width: 100%;
+  height: 150rpx;
+}
+
+.spot-info {
+  padding: 20rpx;
+}
+
+.spot-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.spot-rating, .spot-distance {
+  display: block;
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 5rpx;
+}
+
+/* AI拼团 */
+.group-tours {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.tours-list {
+  padding: 0 30rpx 30rpx;
+}
+
+.tour-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  margin-bottom: 20rpx;
+}
+
+.tour-route {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.route-from, .route-to {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.route-arrow {
+  margin: 0 15rpx;
+  color: #999;
+}
+
+.tour-info {
+  text-align: right;
+  margin-right: 20rpx;
+}
+
+.tour-date, .tour-price, .tour-members {
+  display: block;
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 5rpx;
+}
+
+.tour-price {
+  color: #ff6b6b;
+  font-weight: 500;
+}
+
+.join-btn {
+  padding: 15rpx 25rpx;
+  background: #3899EC;
+  color: white;
+  border-radius: 25rpx;
+  font-size: 24rpx;
+}
+
+/* 底部提示 */
+.bottom-tip {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+  font-size: 24rpx;
+}

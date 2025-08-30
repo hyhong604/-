@@ -1,0 +1,133 @@
+<view class="container">
+  <!-- 顶部工具栏 -->
+  <view class="toolbar">
+    <view class="tool-item" bindtap="refreshData">
+      <text class="tool-icon">🔄</text>
+      <text class="tool-text">刷新</text>
+    </view>
+    <view class="tool-item" bindtap="toggleHeatmap">
+      <text class="tool-icon">{{heatmapVisible ? '👁️' : '🙈'}}</text>
+      <text class="tool-text">{{heatmapVisible ? '隐藏热力图' : '显示热力图'}}</text>
+    </view>
+    <view class="tool-item" bindtap="showReportModal">
+      <text class="tool-icon">📝</text>
+      <text class="tool-text">上报路况</text>
+    </view>
+  </view>
+
+  <!-- 地图容器 -->
+  <view class="map-container">
+    <map id="trafficMap" 
+         class="traffic-map"
+         latitude="{{latitude}}"
+         longitude="{{longitude}}"
+         markers="{{markers}}"
+         show-location="{{true}}"
+         scale="14"
+         bindtap="onMapTap">
+    </map>
+    
+    <!-- 地图覆盖层 - 实时路况状态 -->
+    <view class="map-overlay">
+      <view class="traffic-status-card">
+        <view class="status-header">
+          <text class="status-title">实时路况</text>
+          <text class="status-time">{{lastUpdateTime || '刚刚'}}</text>
+        </view>
+        <view class="status-content">
+          <view class="status-indicator {{trafficStatus}}">
+            <text class="status-text">
+              {{trafficStatus === 'congested' ? '拥堵' : 
+                trafficStatus === 'normal' ? '正常' : '畅通'}}
+            </text>
+            <text class="status-level">{{congestionLevel}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 拼团列表 -->
+  <view class="group-tours">
+    <view class="section-title">
+      <text>🤝 智能拼团</text>
+      <text class="subtitle">错峰出行，省钱省心</text>
+    </view>
+    
+    <view class="tours-list" wx:if="{{groupTours.length > 0}}">
+      <view class="tour-item" wx:for="{{groupTours}}" wx:key="id">
+        <view class="tour-route">
+          <view class="route-points">
+            <text class="route-from">{{item.from}}</text>
+            <text class="route-arrow">→</text>
+            <text class="route-to">{{item.to}}</text>
+          </view>
+          <view class="route-date">{{item.date}}</view>
+        </view>
+        
+        <view class="tour-details">
+          <view class="tour-price">¥{{item.price}}</view>
+          <view class="tour-members">{{item.currentMembers}}/{{item.maxMembers}}人</view>
+        </view>
+        
+        <view class="tour-actions">
+          <button class="join-btn" 
+                  bindtap="joinGroupTour" 
+                  data-id="{{item.id}}"
+                  disabled="{{item.currentMembers >= item.maxMembers}}">
+            {{item.currentMembers >= item.maxMembers ? '已满员' : '加入'}}
+          </button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">🚌</text>
+      <text class="empty-text">暂无可用拼团</text>
+      <text class="empty-desc">稍后再来看看吧</text>
+    </view>
+  </view>
+
+  <!-- 路况上报弹窗 -->
+  <view class="modal-overlay" wx:if="{{reportModalVisible}}" bindtap="hideReportModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">上报路况</text>
+        <text class="modal-close" bindtap="hideReportModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <text class="modal-desc">请选择当前路况状态：</text>
+        
+        <view class="status-options">
+          <view class="status-option {{reportStatus === 'smooth' ? 'selected' : ''}}"
+                bindtap="selectReportStatus" data-status="smooth">
+            <text class="option-icon">😊</text>
+            <text class="option-text">畅通</text>
+          </view>
+          
+          <view class="status-option {{reportStatus === 'normal' ? 'selected' : ''}}"
+                bindtap="selectReportStatus" data-status="normal">
+            <text class="option-icon">😐</text>
+            <text class="option-text">正常</text>
+          </view>
+          
+          <view class="status-option {{reportStatus === 'congested' ? 'selected' : ''}}"
+                bindtap="selectReportStatus" data-status="congested">
+            <text class="option-icon">😰</text>
+            <text class="option-text">拥堵</text>
+          </view>
+        </view>
+        
+        <view class="modal-tip">
+          <text>💡 准确上报可获得积分奖励</text>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="btn-cancel" bindtap="hideReportModal">取消</button>
+        <button class="btn-confirm" bindtap="submitTrafficReport">确认上报</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/strategy/strategy",
+    "pages/traffic/traffic",
+    "pages/ar-museum/ar-museum",
+    "pages/culture/culture",
+    "pages/community/community",
+    "pages/profile/profile",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#3899EC",
+    "navigationBarTitleText": "轻旅通",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#3899EC",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/traffic/traffic",
+        "iconPath": "images/traffic.png",
+        "selectedIconPath": "images/traffic-active.png",
+        "text": "出行"
+      },
+      {
+        "pagePath": "pages/ar-museum/ar-museum",
+        "iconPath": "images/ar.png",
+        "selectedIconPath": "images/ar-active.png",
+        "text": "AR体验"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "iconPath": "images/community.png",
+        "selectedIconPath": "images/community-active.png",
+        "text": "社区"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于提供精准的出行服务"
+    }
+  },
+  "requiredBackgroundModes": ["location"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

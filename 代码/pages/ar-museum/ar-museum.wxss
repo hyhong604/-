@@ -1,0 +1,392 @@
+/* AR体验页面样式 */
+.container {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 顶部功能栏 */
+.top-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx;
+  background: white;
+  margin-bottom: 20rpx;
+}
+
+.scan-btn, .upload-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25rpx 40rpx;
+  background: linear-gradient(135deg, #3899EC 0%, #5B9BD5 100%);
+  border-radius: 20rpx;
+  color: white;
+  flex: 1;
+  margin: 0 15rpx;
+}
+
+.scan-icon, .upload-icon {
+  font-size: 50rpx;
+  margin-bottom: 15rpx;
+}
+
+.scan-text, .upload-text {
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+/* 通用标题样式 */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 30rpx 20rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+/* AR模板库 */
+.ar-templates {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.templates-grid {
+  padding: 0 30rpx 30rpx;
+}
+
+.template-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  margin-bottom: 20rpx;
+}
+
+.template-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 15rpx;
+  margin-right: 20rpx;
+}
+
+.template-info {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.template-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.template-type {
+  display: block;
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.template-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.4;
+}
+
+.template-actions {
+  display: flex;
+  align-items: center;
+}
+
+.action-btn {
+  padding: 15rpx 25rpx;
+  background: #3899EC;
+  color: white;
+  border-radius: 25rpx;
+  font-size: 24rpx;
+}
+
+/* 文化标签 */
+.culture-tags {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.tags-container {
+  padding: 0 30rpx 30rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.tag-item {
+  padding: 12rpx 20rpx;
+  background: #e3f2fd;
+  color: #1976d2;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  border: 1rpx solid #bbdefb;
+}
+
+/* 用户收藏 */
+.user-collections {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.collections-scroll {
+  white-space: nowrap;
+  padding: 0 30rpx 30rpx;
+}
+
+.collection-item {
+  display: inline-block;
+  width: 200rpx;
+  margin-right: 20rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  padding: 20rpx;
+}
+
+.collection-image {
+  width: 100%;
+  height: 120rpx;
+  border-radius: 10rpx;
+  margin-bottom: 15rpx;
+}
+
+.collection-info {
+  text-align: center;
+}
+
+.collection-title {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.collection-type {
+  display: block;
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 5rpx;
+}
+
+.collection-date {
+  display: block;
+  font-size: 20rpx;
+  color: #999;
+}
+
+/* 盲盒任务 */
+.blindbox-tasks {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.tasks-list {
+  padding: 0 30rpx 30rpx;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  margin-bottom: 20rpx;
+}
+
+.task-icon {
+  font-size: 50rpx;
+  margin-right: 20rpx;
+}
+
+.task-content {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.task-title {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.task-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+}
+
+.task-reward {
+  display: block;
+  font-size: 22rpx;
+  color: #ff6b6b;
+  font-weight: 500;
+}
+
+.task-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-text {
+  padding: 8rpx 16rpx;
+  background: #e8f5e8;
+  color: #4caf50;
+  border-radius: 15rpx;
+  font-size: 22rpx;
+}
+
+/* 优惠券 */
+.coupons {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.coupons-list {
+  padding: 0 30rpx 30rpx;
+}
+
+.coupon-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+  border-radius: 15rpx;
+  margin-bottom: 20rpx;
+  color: white;
+}
+
+.coupon-left {
+  text-align: center;
+  margin-right: 25rpx;
+  min-width: 120rpx;
+}
+
+.coupon-value {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-bottom: 5rpx;
+}
+
+.coupon-condition {
+  display: block;
+  font-size: 20rpx;
+  opacity: 0.8;
+}
+
+.coupon-right {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.coupon-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.coupon-desc {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+}
+
+.coupon-expire {
+  display: block;
+  font-size: 20rpx;
+  opacity: 0.7;
+}
+
+.coupon-actions {
+  display: flex;
+  align-items: center;
+}
+
+.use-coupon-btn {
+  padding: 15rpx 25rpx;
+  background: white;
+  color: #ff6b6b;
+  border-radius: 25rpx;
+  font-size: 24rpx;
+  border: none;
+}
+
+/* 分享卡片生成 */
+.share-section {
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.generate-share-btn {
+  margin: 0 30rpx 30rpx;
+  padding: 25rpx;
+  background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+  color: white;
+  border-radius: 15rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+/* 空状态提示 */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: #999;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.5;
+}

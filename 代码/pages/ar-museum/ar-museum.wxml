@@ -1,0 +1,131 @@
+<view class="container">
+  <!-- 顶部功能栏 -->
+  <view class="top-bar">
+    <view class="scan-btn" bindtap="scanQRCode">
+      <text class="scan-icon">📱</text>
+      <text class="scan-text">扫码体验</text>
+    </view>
+    <view class="upload-btn" bindtap="uploadCustomContent">
+      <text class="upload-icon">📤</text>
+      <text class="upload-text">上传内容</text>
+    </view>
+  </view>
+
+  <!-- AR模板库 -->
+  <view class="ar-templates">
+    <view class="section-title">
+      <text>🎨 AR文化模板</text>
+      <text class="subtitle">10+ 可配置模板</text>
+    </view>
+    
+    <view class="templates-grid">
+      <view class="template-item" wx:for="{{arTemplates}}" wx:key="id" 
+            bindtap="selectTemplate" data-id="{{item.id}}">
+        <image class="template-image" src="{{item.previewImage}}" mode="aspectFill"></image>
+        <view class="template-info">
+          <text class="template-name">{{item.name}}</text>
+          <text class="template-type">{{item.type}}</text>
+          <text class="template-desc">{{item.description}}</text>
+        </view>
+        <view class="template-actions">
+          <text class="action-btn">体验</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文化标签 -->
+  <view class="culture-tags">
+    <view class="section-title">
+      <text>🏷️ 文化标签</text>
+    </view>
+    <view class="tags-container">
+      <text class="tag-item" wx:for="{{cultureTags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 用户收藏 -->
+  <view class="user-collections" wx:if="{{userCollections.length > 0}}">
+    <view class="section-title">
+      <text>❤️ 我的收藏</text>
+      <text class="subtitle">AR藏品收藏夹</text>
+    </view>
+    
+    <scroll-view class="collections-scroll" scroll-x="{{true}}">
+      <view class="collection-item" wx:for="{{userCollections}}" wx:key="id" 
+            bindtap="viewCollection" data-id="{{item.id}}">
+        <image class="collection-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <view class="collection-info">
+          <text class="collection-title">{{item.title}}</text>
+          <text class="collection-type">{{item.type}}</text>
+          <text class="collection-date">{{item.collectDate}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 盲盒任务 -->
+  <view class="blindbox-tasks" wx:if="{{blindBoxTasks.length > 0}}">
+    <view class="section-title">
+      <text>🎁 盲盒任务</text>
+      <text class="subtitle">完成任务获得奖励</text>
+    </view>
+    
+    <view class="tasks-list">
+      <view class="task-item" wx:for="{{blindBoxTasks}}" wx:key="id">
+        <view class="task-icon">🎯</view>
+        <view class="task-content">
+          <text class="task-title">{{item.title}}</text>
+          <text class="task-desc">{{item.description}}</text>
+          <text class="task-reward">奖励：{{item.reward}}</text>
+        </view>
+        <view class="task-status">
+          <text class="status-text">{{item.completed ? '已完成' : '进行中'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="coupons" wx:if="{{coupons.length > 0}}">
+    <view class="section-title">
+      <text>🎫 我的优惠券</text>
+    </view>
+    
+    <view class="coupons-list">
+      <view class="coupon-item" wx:for="{{coupons}}" wx:key="id">
+        <view class="coupon-left">
+          <text class="coupon-value">¥{{item.value}}</text>
+          <text class="coupon-condition">满{{item.condition}}可用</text>
+        </view>
+        <view class="coupon-right">
+          <text class="coupon-title">{{item.title}}</text>
+          <text class="coupon-desc">{{item.description}}</text>
+          <text class="coupon-expire">有效期至：{{item.expireDate}}</text>
+        </view>
+        <view class="coupon-actions">
+          <button class="use-coupon-btn" bindtap="useCoupon" data-id="{{item.id}}">
+            立即使用
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享卡片生成 -->
+  <view class="share-section">
+    <view class="section-title">
+      <text>📤 分享卡片</text>
+    </view>
+    <button class="generate-share-btn" bindtap="generateShareCard">
+      生成分享卡片
+    </button>
+  </view>
+
+  <!-- 空状态提示 -->
+  <view class="empty-state" wx:if="{{arTemplates.length === 0 && userCollections.length === 0}}">
+    <text class="empty-icon">🎭</text>
+    <text class="empty-text">暂无AR内容</text>
+    <text class="empty-desc">扫码体验或选择模板开始探索</text>
+  </view>
+</view>
